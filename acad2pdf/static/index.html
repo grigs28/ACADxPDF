@@ -157,8 +157,8 @@ header{
 .drop:hover::before,.drop.over::before{opacity:1}
 .drop-inner{position:relative;z-index:1}
 .drop .up-ico{font-size:40px;margin-bottom:8px;filter:drop-shadow(0 0 8px rgba(0,229,255,.3))}
-.drop p{color:var(--text2);font-size:13px}
-.drop .hint{color:var(--text3);font-size:11px;margin-top:4px;font-family:var(--mono)}
+.drop p{color:#fff;font-size:14px}
+.drop .hint{color:#fff;font-size:12px;margin-top:5px;font-family:var(--mono);opacity:.9}
 
 /* File list */
 .flist{margin-top:10px;max-height:200px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
@@ -168,17 +168,17 @@ header{
   font-family:var(--mono);font-size:12px;
 }
 .fitem .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
-.fitem .sz{color:var(--text3);margin:0 10px;font-size:11px}
+.fitem .sz{color:#fff;margin:0 10px;font-size:12px}
 .fitem .rm{color:var(--text3);cursor:pointer;font-size:14px;transition:color .2s}
 .fitem .rm:hover{color:var(--red)}
-.fitem .ftag{font-size:10px;font-family:var(--mono);margin-right:8px;opacity:.6}
+.fitem .ftag{font-size:11px;font-family:var(--mono);margin-right:8px;opacity:.9}
 .ftag-dwg{color:var(--cyan)}
 .ftag-pdf{color:var(--amber)}
 .ftag-xlsx{color:var(--green)}
 
 /* Config */
 .cfg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cfg label{display:block;font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.cfg label{display:block;font-family:var(--mono);font-size:11px;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
 .cfg input{
   width:100%;background:var(--bg);border:1px solid var(--border);border-radius:4px;
   padding:8px 10px;color:var(--text);font-family:var(--mono);font-size:13px;transition:border-color .2s;
@@ -232,10 +232,10 @@ header{
 .pitem.ok .sp::after{content:'✓';color:var(--bg);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;width:16px;height:16px}
 .pitem.err{border-left:3px solid var(--red);border-color:var(--red) var(--border) var(--border) var(--red)}
 .pitem .pname{color:#fff;font-weight:500;margin-bottom:2px}
-.pitem .det{color:var(--text2);font-size:11px}
-.pitem .elapsed{color:var(--text3);font-size:10px;margin-left:auto;white-space:nowrap}
+.pitem .det{color:var(--text);font-size:12px}
+.pitem .elapsed{color:var(--text2);font-size:11px;margin-left:auto;white-space:nowrap}
 .sbadge{
-  display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:600;
+  display:inline-block;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600;
   background:rgba(0,229,255,.1);color:var(--cyan);border:1px solid rgba(0,229,255,.15);
   margin-right:4px;
 }
@@ -246,22 +246,22 @@ header{
 @media(max-width:600px){.stats,.stats4{grid-template-columns:repeat(3,1fr)}}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:12px;text-align:center}
 .stat .v{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--cyan)}
-.stat .l{font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.stat .l{font-family:var(--mono);font-size:11px;color:#fff;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 
 /* Logs */
 .lbox{
   background:var(--bg);border:1px solid var(--border);border-radius:4px;
-  padding:10px 14px;max-height:200px;overflow-y:auto;font-family:var(--mono);font-size:11px;
+  padding:10px 14px;max-height:200px;overflow-y:auto;font-family:var(--mono);font-size:12px;
   line-height:1.7;white-space:pre-wrap;word-break:break-all;scrollbar-width:thin;scrollbar-color:var(--border) transparent;
 }
 .ll{color:var(--text3)}.ll.i{color:var(--text2)}.ll.w{color:var(--amber)}.ll.e{color:var(--red)}
-.empty{text-align:center;color:var(--text3);padding:28px;font-size:13px;font-family:var(--mono)}
+.empty{text-align:center;color:#fff;padding:28px;font-size:14px;font-family:var(--mono)}
 
 /* Worker grid */
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
-.wcard{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px 12px;font-family:var(--mono);font-size:11px}
+.wcard{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:10px 12px;font-family:var(--mono);font-size:12px}
 .wcard .wname{color:var(--amber);font-weight:600;font-size:12px;margin-bottom:6px}
-.wcard .wrow{display:flex;justify-content:space-between;color:var(--text2);margin-top:3px}
+.wcard .wrow{display:flex;justify-content:space-between;color:var(--text);margin-top:3px}
 .wcard .wval{color:var(--text);font-weight:500}
 
 ::-webkit-scrollbar{width:5px}
@@ -272,22 +272,22 @@ header{
 .drop-gx:hover,.drop-gx.over{border-color:var(--green)}
 .drop-gx::before{background:radial-gradient(circle at center,rgba(0,230,118,.08),transparent 70%)}
 .drop-gx .up-ico{color:var(--green);filter:drop-shadow(0 0 8px rgba(0,230,118,.3))}
-.phint{font-family:var(--mono);font-size:11px;color:var(--text3);line-height:1.6;margin:0 0 12px}
+.phint{font-family:var(--mono);font-size:13px;color:#fff;line-height:1.7;margin:0 0 14px}
 .pro-grid{display:flex;flex-wrap:wrap;gap:8px}
-.pro{position:relative;display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-family:var(--mono);font-size:12px;color:var(--text2);transition:all .18s;user-select:none}
-.pro:hover{border-color:rgba(0,230,118,.3);color:var(--text)}
+.pro{position:relative;display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-family:var(--mono);font-size:13px;color:var(--text);transition:all .18s;user-select:none}
+.pro:hover{border-color:rgba(0,230,118,.3);color:#fff}
 .pro input{position:absolute;opacity:0;pointer-events:none}
-.pro .box{width:14px;height:14px;border:1px solid var(--text3);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all .18s;flex-shrink:0}
-.pro .num{color:var(--text3);font-size:10px}
+.pro .box{width:14px;height:14px;border:1px solid var(--text2);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all .18s;flex-shrink:0}
+.pro .num{color:var(--text2);font-size:11px}
 .pro .nm{white-space:nowrap}
 .pro.on{border-color:var(--green);background:rgba(0,230,118,.08);color:#fff}
 .pro.on .box{background:var(--green);border-color:var(--green);color:var(--bg)}
 .pro.on .num{color:var(--green)}
 .pro input:focus-visible+.box{outline:2px solid var(--green);outline-offset:2px}
 @media(max-width:420px){.pro{flex:1 1 44%}}
-.tpl{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px}
-.tpl .k{color:var(--text3)}
-.tpl .v{color:var(--text2);word-break:break-all;text-align:right}
+.tpl{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:12px}
+.tpl .k{color:#fff}
+.tpl .v{color:var(--text);word-break:break-all;text-align:right}
 .tpl .v .sample-dl{color:var(--green);text-decoration:none;border-bottom:1px dashed rgba(0,230,118,.4)}
 .tpl .v .sample-dl:hover{border-bottom-style:solid}
 .plist.gx .pitem .sp{border-top-color:var(--green)}
@@ -358,7 +358,7 @@ header{
             <div><label>打印机</label><input id="cPr" placeholder="DWG To PDF.pc3"></div>
             <div><label>打印样式</label><div style="display:flex;gap:6px"><select id="cPs" style="flex:1;background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:3px;padding:4px 8px;font-family:var(--mono);font-size:12px"></select><button class="btn bs" id="bCtbUp" style="padding:4px 10px;font-size:11px;white-space:nowrap">上传CTB</button><input type="file" id="fCtb" accept=".ctb" style="display:none"></div></div>
             <div class="wide"><label>图框关键词</label><input id="cKw" placeholder="TK,TUKUANG,BORDER,FRAME,TITLE"></div>
-            <div class="wide"><label>比例列表</label><input id="cScales" placeholder="1,2,5,10,20,25,50,75,100,150,200,300,500,1000"><small style="color:var(--text3);font-size:11px;margin-top:2px">用于自动检测图框比例，逗号分隔</small></div>
+            <div class="wide"><label>比例列表</label><input id="cScales" placeholder="1,2,5,10,20,25,50,75,100,150,200,300,500,1000"><small style="color:#fff;font-size:12px;margin-top:4px">用于自动检测图框比例，逗号分隔</small></div>
             <div class="wide" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
               <div class="sw-row" title="检测每个图框，分别输出独立PDF"><label style="font-size:12px;color:var(--text2)">拆分图框</label><label class="sw"><input type="checkbox" id="cSplit" checked><span class="sl"></span></label><span class="sw-label" id="lSplit">开</span></div>
               <div class="sw-row" title="根据图框尺寸自动选择A3/A2/A1等标准纸张"><label style="font-size:12px;color:var(--text2)">自动匹配图框</label><label class="sw"><input type="checkbox" id="cAuto" checked><span class="sl"></span></label><span class="sw-label" id="lAuto">开</span></div>
@@ -369,7 +369,7 @@ header{
         </div>
         <!-- Progress -->
         <div class="card span">
-          <div class="card-hdr"><div class="ico">▸</div><h2>转换进度</h2><span id="pStatus" style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-left:auto"></span></div>
+          <div class="card-hdr"><div class="ico">▸</div><h2>转换进度</h2><span id="pStatus" style="font-family:var(--mono);font-size:12px;color:#fff;margin-left:auto"></span></div>
           <div class="plist" id="pl"><div class="empty">等待上传 DWG 文件</div></div>
           <div class="stats" id="stats" style="display:none">
             <div class="stat"><div class="v" id="sTime">—</div><div class="l">总耗时</div></div>
@@ -407,11 +407,11 @@ header{
         <!-- Workers -->
         <div class="card">
           <div class="card-hdr"><div class="ico" style="color:var(--amber)">◆</div><h2>Worker 节点</h2></div>
-          <div class="wgrid" id="wgrid"><div class="empty" style="padding:10px;font-size:11px">等待调度启动</div></div>
+          <div class="wgrid" id="wgrid"><div class="empty" style="padding:10px">等待调度启动</div></div>
         </div>
         <!-- Progress -->
         <div class="card span">
-          <div class="card-hdr"><div class="ico" style="color:var(--amber)">▸</div><h2>转换进度</h2><span id="p2Status" style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-left:auto"></span></div>
+          <div class="card-hdr"><div class="ico" style="color:var(--amber)">▸</div><h2>转换进度</h2><span id="p2Status" style="font-family:var(--mono);font-size:12px;color:#fff;margin-left:auto"></span></div>
           <div class="plist" id="pl2"><div class="empty">等待上传 PDF 文件</div></div>
           <div class="stats4" id="stats2" style="display:none">
             <div class="stat"><div class="v" id="s2Time">—</div><div class="l">总耗时</div></div>
@@ -462,7 +462,7 @@ header{
         </div>
         <!-- Progress -->
         <div class="card span">
-          <div class="card-hdr"><div class="ico gx">▸</div><h2>转换进度</h2><span id="p3Status" style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-left:auto"></span></div>
+          <div class="card-hdr"><div class="ico gx">▸</div><h2>转换进度</h2><span id="p3Status" style="font-family:var(--mono);font-size:12px;color:#fff;margin-left:auto"></span></div>
           <div class="plist gx" id="pl3"><div class="empty">等待上传 XLSX 文件</div></div>
           <div class="stats4 gx" id="stats3" style="display:none">
             <div class="stat"><div class="v" id="s3Time">—</div><div class="l">总耗时</div></div>
