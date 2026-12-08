@@ -30,6 +30,21 @@ _ROOT = os.path.dirname(_PKG_DIR)          # 仓库根目录
 _FALLBACK = "0.0.0"
 
 _TAG_RE = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
+_CHANGELOG = os.path.join(_ROOT, "CHANGELOG.md")
+_CHANGELOG_VER_RE = re.compile(r"^##\s*\[(\d+)\.(\d+)\.(\d+)\]", re.M)
+
+
+def _changelog_version():
+    """取 CHANGELOG.md 顶部最新版本号（自动跳过 Unreleased）。"""
+    try:
+        with open(_CHANGELOG, "r", encoding="utf-8") as f:
+            text = f.read()
+    except OSError:
+        return None
+    m = _CHANGELOG_VER_RE.search(text)
+    if not m:
+        return None
+    return f"{m.group(1)}.{m.group(2)}.{m.group(3)}"
 
 
 def _run_git(*args):
@@ -127,7 +142,10 @@ def _env_pinned():
 
 
 def compute_version():
-    """计算当前版本号字符串。"""
+    """计算当前版本号字符串（CHANGELOG 优先，其次 .env，最后 git 推导）。"""
+    changelog = _changelog_version()
+    if changelog:
+        return changelog
     pinned = _env_pinned()
     if pinned:
         return pinned

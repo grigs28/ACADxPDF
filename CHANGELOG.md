@@ -5,6 +5,11 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.7.1] - 2026-12-08
+
+### Changed
+- 版本号唯一来源改为 `CHANGELOG.md` 顶部的最新版本条目；`_version.py` 仅在缺失时回退 `.env` 或 git 推导。
+
 ## [0.7.0] - 2026-12-08
 
 ### Added
@@ -62,33 +67,32 @@
 
 ## 版本管理
 
-版本号**唯一来源**是 `acad2pdf/_version.py` 中的 `__version__`，由 git 历史自动推导：
+版本号**唯一来源**是 `CHANGELOG.md` 顶部的最新 `## [X.Y.Z]` 条目（自动跳过 Unreleased）。
+`_version.py` 读取该条目并固化到文件顶部，供代码与 `/health` 使用。
 
-```
-__version__ = MAJOR.MINOR.PATCH [+dirty]
-```
-
-- 取仓库最新 `v*` tag 作为基线（无 tag 则从 `0.5.0` 起）。
-- **有提交即升级**，按 Conventional Commits 前缀决定档位：
+- 每次 push 前在 `CHANGELOG.md` 顶部新增版本条目，按以下规则递增：
   - `feat` → **MINOR** 进位，PATCH 归 0
   - `BREAKING CHANGE` 或 `xxx!:` → **MAJOR** 进位，MINOR/PATCH 归 0
   - 其余提交（`fix` / `chore` / `docs` 等）→ **PATCH** 进位
 - 每段取值 **0-99**，满 100 自动进位：
   - `0.0.99 → 0.1.0`
   - `0.99.99 → 1.0.0`
-- 工作区有未提交改动时追加 `+dirty`。
+- 无 `CHANGELOG.md` 时，依次回退到 `.env` 的 `ACADXPDF_VERSION`，再回退到 git tag 推导。
+- 工作区有未提交改动时追加 `+dirty`（仅 git 推导路径）。
 
 每次 push 前的发布流程：
 
 ```bash
-python -m acad2pdf._version          # 计算并固化版本
-git add acad2pdf/_version.py
+# 1. 编辑 CHANGELOG.md，在顶部加入新版本条目
+# 2. 固化版本
+python -m acad2pdf._version
+git add acad2pdf/_version.py CHANGELOG.md
 git commit -m "chore: 版本 X.Y.Z"
-git tag vX.Y.Z
-git push --follow-tags
+git tag -a vX.Y.Z -m "vX.Y.Z"
+git push 分支 + tag
 ```
 
-生产环境不依赖 git 历史，部署时在 `.env` 中设置：
+生产环境部署时复制 `CHANGELOG.md` 与 `_version.py` 即可；也可在 `.env` 中备用：
 
 ```ini
 ACADXPDF_VERSION=X.Y.Z
