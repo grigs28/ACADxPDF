@@ -107,9 +107,15 @@ header{
   border:1px solid var(--border);border-radius:6px;
   transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;
 }
-.tab:hover{color:#fff;background:var(--surface2);border-color:var(--text2)}
+.tab:hover{color:#fff}
 .tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .tab .arrow{font-size:17px}
+.tab.tab-cyan{background:rgba(0,229,255,.07);border-color:rgba(0,229,255,.22)}
+.tab.tab-amber{background:rgba(255,193,7,.07);border-color:rgba(255,193,7,.22)}
+.tab.tab-green{background:rgba(0,230,118,.07);border-color:rgba(0,230,118,.22)}
+.tab.tab-cyan:hover{background:rgba(0,229,255,.11);border-color:rgba(0,229,255,.4)}
+.tab.tab-amber:hover{background:rgba(255,193,7,.11);border-color:rgba(255,193,7,.4)}
+.tab.tab-green:hover{background:rgba(0,230,118,.11);border-color:rgba(0,230,118,.4)}
 .tab.active-cyan{color:var(--cyan);background:rgba(0,229,255,.12);border-color:var(--cyan);box-shadow:0 0 16px rgba(0,229,255,.22)}
 .tab.active-amber{color:var(--amber);background:rgba(255,193,7,.12);border-color:var(--amber);box-shadow:0 0 16px rgba(255,193,7,.2)}
 .tab.active-green{color:var(--green);background:rgba(0,230,118,.12);border-color:var(--green);box-shadow:0 0 16px rgba(0,230,118,.22)}
@@ -322,9 +328,9 @@ header{
 
   <!-- Tabs -->
   <div class="tabs">
-    <div class="tab active-cyan" id="tabD2P" onclick="switchTab('d2p')"><span class="arrow">↑</span> DWG → PDF</div>
-    <div class="tab" id="tabP2D" onclick="switchTab('p2d')"><span class="arrow">↓</span> PDF → DWG</div>
-    <div class="tab" id="tabX2D" onclick="switchTab('x2d')"><span class="arrow">▦</span> XLSX → DWG<span class="new">NEW</span></div>
+    <div class="tab tab-cyan active-cyan" id="tabD2P" onclick="switchTab('d2p')"><span class="arrow">↑</span> DWG → PDF</div>
+    <div class="tab tab-amber" id="tabP2D" onclick="switchTab('p2d')"><span class="arrow">↓</span> PDF → DWG</div>
+    <div class="tab tab-green" id="tabX2D" onclick="switchTab('x2d')"><span class="arrow">▦</span> XLSX → DWG<span class="new">NEW</span></div>
   </div>
 
   <!-- Tab body -->
@@ -559,10 +565,11 @@ header{
 function switchTab(id){
   var pages={d2p:'pageD2P',p2d:'pageP2D',x2d:'pageX2D'};
   var tabs={d2p:'tabD2P',p2d:'tabP2D',x2d:'tabX2D'};
+  var base={d2p:'tab tab-cyan',p2d:'tab tab-amber',x2d:'tab tab-green'};
   var active={d2p:'tab active-cyan',p2d:'tab active-amber',x2d:'tab active-green'};
   Object.keys(pages).forEach(function(k){
     document.getElementById(pages[k]).classList.remove('active');
-    document.getElementById(tabs[k]).className='tab';
+    document.getElementById(tabs[k]).className=base[k];
   });
   if(!pages[id])id='d2p';
   document.getElementById(pages[id]).classList.add('active');
