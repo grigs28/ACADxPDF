@@ -402,7 +402,7 @@ def list_plot_styles():
 
 @app.route("/plot-styles/upload", methods=["POST"])
 def upload_plot_style():
-    """上传 CTB 文件到 plot_styles/ 目录。"""
+    """上传 CTB 文件到 plot_styles/ 目录（不允许覆盖已有文件）。"""
     from acad2pdf.converter import PLOT_STYLES_DIR
     os.makedirs(PLOT_STYLES_DIR, exist_ok=True)
     f = request.files.get("file")
@@ -411,7 +411,13 @@ def upload_plot_style():
     name = secure_filename(f.filename) or "uploaded.ctb"
     if not name.lower().endswith(".ctb"):
         name += ".ctb"
-    f.save(os.path.join(PLOT_STYLES_DIR, name))
+    path = os.path.join(PLOT_STYLES_DIR, name)
+    if os.path.exists(path):
+        return jsonify({
+            "error": f"文件 {name} 已存在，请改名后重新上传",
+            "name": name,
+        }), 409
+    f.save(path)
     return jsonify({"status": "ok", "name": name})
 
 
