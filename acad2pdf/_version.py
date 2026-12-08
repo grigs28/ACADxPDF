@@ -1,4 +1,4 @@
-__version__ = "0.7.0"
+__version__ = "0.7.0+dirty"
 """自动版本管理 — 版本号唯一来源，写回 acad2pdf/_version.py。
 
 规则（git 仓库内）：
@@ -85,27 +85,52 @@ def _is_dirty():
 
 
 def _bump(maj, minr, pat, subjects):
-    """根据提交前缀决定升级档位。"""
-    level = 0  # 0=不变 1=patch 2=minor 3=major
+    """有提交即升级；feat→MINOR，breaking→MAJOR；每段上限 99，满 100 进位。"""
+    level = 1 if subjects else 0
     for s in subjects:
         sl = s.lower()
         if "breaking change" in sl or re.match(r"^[a-z]+(\(.+\))?!:", sl):
             level = max(level, 3)
         elif re.match(r"^feat(\(.+\))?:", sl):
             level = max(level, 2)
-        elif re.match(r"^[a-z]+(\(.+\))?:", sl):  # fix/chore/docs/perf/refactor...
-            level = max(level, 1)
     if level == 3:
-        return (maj + 1, 0, 0)
-    if level == 2:
-        return (maj, minr + 1, 0)
-    if level == 1:
-        return (maj, minr, pat + 1)
+        maj += 1
+        minr = 0
+        pat = 0
+    elif level == 2:
+        minr += 1
+        pat = 0
+    elif level == 1:
+        pat += 1
+    # 0.0.99 → 0.1.0；0.99.99 → 1.0.0
+    if pat > 99:
+        pat = 0
+        minr += 1
+    if minr > 99:
+        minr = 0
+        maj += 1
     return (maj, minr, pat)
+
+
+def _env_pinned():
+    """部署环境可在 .env 中用 ACADXPDF_VERSION 固定版本（生产不依赖 git 历史）。"""
+    try:
+        with open(os.path.join(_ROOT, ".env"), "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("ACADXPDF_VERSION="):
+                    val = line.split("=", 1)[1].strip()
+                    return val or None
+    except OSError:
+        pass
+    return None
 
 
 def compute_version():
     """计算当前版本号字符串。"""
+    pinned = _env_pinned()
+    if pinned:
+        return pinned
     if _run_git("rev-parse", "--is-inside-work-tree") is None:
         return _read_pinned() or _FALLBACK
     maj, minr, pat, tag = _latest_tag()

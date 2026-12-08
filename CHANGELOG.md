@@ -5,14 +5,29 @@
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [0.7.0] - 2026-12-08
 
 ### Added
 - Web UI 新增第三个 Tab「XLSX → DWG」：拖拽上传 `.xlsx`、专业多选（建筑/结构/给排水/暖通/电气）、按专业实时进度与独立下载。
-- SSE 事件 `task_start` / `file_start` / `file_done` 新增 `type` 字段（`dwg2pdf` / `pdf2dwg` / `xlsx2dwg`），前端据此隔离不同类型的转换任务。
+- 绿建专篇 XLSX 样本说明与下载：`docs/绿建专篇样本说明.md`、Web UI「格式说明」弹窗、`static/samples/绿建专篇（样本）.xlsx`。
+- 页头显示在线节点 IP 末段（如 201、202），每 30 秒刷新。
+- 版本号规则：有提交即升级，每段 0-99，满 100 进位（`0.0.99 → 0.1.0`，`0.99.99 → 1.0.0`）。
+- 部署环境可通过 `.env` 的 `ACADXPDF_VERSION` 固定版本号。
 
 ### Changed
+- 三个 Tab 改为独立胶囊卡片，未选中也带类型色淡底，选中态增强。
+- Tab 内提示与辅助文字统一加大、提亮为白色。
+- 刷新页面保持当前 Tab。
 - XLSX→DWG 进度以 `file_id` 为键，避免多专业同名文件互相覆盖。
+- DWG→PDF 转换携带当前选中的 CTB 与图框关键词。
+- CTB 上传禁止覆盖同名文件，提示改名。
+
+### Fixed
+- SSE `task_start` / `file_start` / `file_done` 增加 `type` 字段，避免不同转换任务事件串台。
+- XLSX 进度中的 `metadata.sheets` 进行转义，并按 `task_id` 隔离事件。
+- `/admin/workers` 只暴露 IP 末段（`ip_hint`），不再返回完整内网地址。
+- IP 脱敏对 IPv6/主机名不再回退原始值。
+- CTB 上传与删除端点增加认证。
 
 ## [0.6.0] - 2026-09-10
 
@@ -54,11 +69,27 @@ __version__ = MAJOR.MINOR.PATCH [+dirty]
 ```
 
 - 取仓库最新 `v*` tag 作为基线（无 tag 则从 `0.5.0` 起）。
-- 根据 tag 之后的 [Conventional Commits](https://www.conventionalcommits.org/) 前缀自动升级：
-  - `feat` → **MINOR** 进位
-  - `fix` / `chore` / `docs` 等其余 → **PATCH** 进位
-  - `BREAKING CHANGE` 或 `xxx!:` → **MAJOR** 进位
+- **有提交即升级**，按 Conventional Commits 前缀决定档位：
+  - `feat` → **MINOR** 进位，PATCH 归 0
+  - `BREAKING CHANGE` 或 `xxx!:` → **MAJOR** 进位，MINOR/PATCH 归 0
+  - 其余提交（`fix` / `chore` / `docs` 等）→ **PATCH** 进位
+- 每段取值 **0-99**，满 100 自动进位：
+  - `0.0.99 → 0.1.0`
+  - `0.99.99 → 1.0.0`
 - 工作区有未提交改动时追加 `+dirty`。
 
-发布新版本：在仓库根执行 `python -m acad2pdf._version` 计算并固化，然后打对应 `vX.Y.Z` tag 即可。
-UI 与 API 实时从 `/health` 读取，无需手动同步。
+每次 push 前的发布流程：
+
+```bash
+python -m acad2pdf._version          # 计算并固化版本
+git add acad2pdf/_version.py
+git commit -m "chore: 版本 X.Y.Z"
+git tag vX.Y.Z
+git push --follow-tags
+```
+
+生产环境不依赖 git 历史，部署时在 `.env` 中设置：
+
+```ini
+ACADXPDF_VERSION=X.Y.Z
+```
