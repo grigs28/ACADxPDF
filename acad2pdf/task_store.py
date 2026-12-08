@@ -2,6 +2,7 @@
 """统一任务模型 + 内存队列 + Worker 注册表。"""
 
 import hashlib
+import ipaddress
 import logging
 import os
 import re
@@ -21,8 +22,13 @@ def _ip_hint(ip: str) -> str:
         return ""
     if ip in ("127.0.0.1", "::1", "localhost"):
         return "本机"
-    m = re.search(r"(\d{1,3})$", ip)
-    return m.group(1) if m else ip
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return "节点"
+    if addr.version == 4:
+        return str(addr).rsplit(".", 1)[-1]
+    return "IPv6"
 
 
 def safe_filename(name: str, idx: int = 0) -> str:
