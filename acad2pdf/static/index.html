@@ -458,6 +458,7 @@ header{
           <div class="tpl"><span class="k">图框模板</span><span class="v">Template/A1.dwt</span></div>
           <div class="tpl"><span class="k">输出命名</span><span class="v">绿色建筑设计专篇（专业）.dwg</span></div>
           <div class="tpl"><span class="k">样本文件</span><span class="v"><a class="sample-dl" href="/static/samples/绿建专篇（样本）.xlsx" download="绿建专篇（样本）.xlsx">绿建专篇（样本）.xlsx ↓</a></span></div>
+          <div class="tpl"><span class="k">格式说明</span><span class="v"><a class="sample-dl" href="#" onclick="showGuide();return false">绿建专篇样本说明</a></span></div>
         </div>
         <!-- Progress -->
         <div class="card span">
@@ -544,7 +545,7 @@ header{
 <!-- Changelog Modal -->
 <div class="modal-mask" id="clModal" onclick="if(event.target===this)closeChangelog()">
   <div class="modal cl-modal">
-    <h3>更新日志</h3>
+    <h3 id="clTitle">更新日志</h3>
     <div class="cl-body" id="clBody">加载中…</div>
     <div class="brow">
       <button class="btn bs" onclick="closeChangelog()">关闭</button>
@@ -564,6 +565,7 @@ function switchTab(id){
   if(!pages[id])id='d2p';
   document.getElementById(pages[id]).classList.add('active');
   document.getElementById(tabs[id]).className=active[id];
+  try{localStorage.setItem('acadxpdf_tab',id)}catch(e){}
 }
 </script>
 
@@ -761,13 +763,18 @@ function mdInline(t){
           .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
           .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
 }
-window.showChangelog=function(){
-  $('clModal').classList.add('show');
-  var b=$('clBody');if(b.dataset.loaded)return;
-  fetch(API+'/changelog').then(function(r){return r.text()}).then(function(t){
-    b.innerHTML=mdRender(t);b.dataset.loaded='1';
+function showDoc(title,url,key){
+  var t=document.getElementById('clTitle');if(t)t.textContent=title;
+  document.getElementById('clModal').classList.add('show');
+  var b=document.getElementById('clBody');
+  if(b.dataset.doc===key)return;
+  b.dataset.doc=key;b.textContent='加载中…';
+  fetch(url).then(function(r){return r.text()}).then(function(txt){
+    b.innerHTML=mdRender(txt);
   }).catch(function(){b.textContent='加载失败'});
-};
+}
+window.showChangelog=function(){showDoc('更新日志',API+'/changelog','changelog')};
+window.showGuide=function(){showDoc('格式说明',API+'/static/samples/'+encodeURIComponent('绿建专篇样本说明.md'),'guide')};
 window.closeChangelog=function(){$('clModal').classList.remove('show')};
 
 // 检查登录状态
@@ -1175,6 +1182,7 @@ function toast(m){
   setTimeout(function(){t.style.opacity='0';setTimeout(function(){t.remove()},300)},2000);
 }
 
+try{var _savedTab=localStorage.getItem('acadxpdf_tab');if(_savedTab)switchTab(_savedTab);}catch(e){}
 sse();loadCfg();loadLogs();setInterval(loadLogs,8000);
 fetch(API+'/health').then(function(r){return r.json()}).then(function(d){if(d.version)$('ver').textContent='v'+d.version;}).catch(function(){});
 })();
