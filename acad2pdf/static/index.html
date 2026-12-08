@@ -97,28 +97,29 @@ header{
 
 /* Tabs */
 .tabs{
-  display:flex;gap:0;
-  border-left:1px solid var(--border);border-right:1px solid var(--border);
-  background:var(--surface);
+  display:flex;gap:8px;
+  background:transparent;padding:4px 0;
 }
 .tab{
-  flex:1;padding:12px 0;text-align:center;cursor:pointer;
-  font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.5px;
-  color:var(--text2);background:transparent;border:none;
-  border-bottom:2px solid transparent;transition:all .2s;
+  flex:1;min-width:0;padding:12px 8px;text-align:center;cursor:pointer;
+  font-family:var(--mono);font-size:14px;font-weight:600;letter-spacing:.5px;
+  color:#fff;background:var(--surface);
+  border:1px solid var(--border);border-radius:6px;
+  transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px;
 }
-.tab:hover{color:var(--text);background:var(--surface2)}
-.tab.active-amber{color:var(--amber);border-bottom-color:var(--amber);background:var(--surface2)}
-.tab.active-cyan{color:var(--cyan);border-bottom-color:var(--cyan);background:var(--surface2)}
-.tab.active-green{color:var(--green);border-bottom-color:var(--green);background:var(--surface2)}
-.tab .new{font-size:8px;font-weight:700;letter-spacing:.6px;padding:1px 5px;border-radius:2px;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);color:var(--green)}
-.tab .arrow{font-size:15px;margin-right:4px}
+.tab:hover{color:#fff;background:var(--surface2);border-color:var(--text2)}
+.tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.tab .arrow{font-size:17px}
+.tab.active-cyan{color:var(--cyan);background:rgba(0,229,255,.12);border-color:var(--cyan);box-shadow:0 0 16px rgba(0,229,255,.22)}
+.tab.active-amber{color:var(--amber);background:rgba(255,193,7,.12);border-color:var(--amber);box-shadow:0 0 16px rgba(255,193,7,.2)}
+.tab.active-green{color:var(--green);background:rgba(0,230,118,.12);border-color:var(--green);box-shadow:0 0 16px rgba(0,230,118,.22)}
+.tab .new{font-size:10px;font-weight:700;letter-spacing:.6px;padding:2px 6px;border-radius:3px;background:rgba(0,230,118,.15);border:1px solid rgba(0,230,118,.4);color:var(--green);animation:pulse 2s infinite}
 
 /* Tab content */
 .tab-body{
-  border:1px solid var(--border);border-top:none;
-  border-radius:0 0 var(--radius) var(--radius);
-  background:var(--surface);padding:20px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:var(--surface);padding:20px;margin-top:8px;
 }
 .tab-page{display:none}
 .tab-page.active{display:block}
@@ -321,7 +322,7 @@ header{
 
   <!-- Tabs -->
   <div class="tabs">
-    <div class="tab active-amber" id="tabD2P" onclick="switchTab('d2p')"><span class="arrow">↑</span> DWG → PDF</div>
+    <div class="tab active-cyan" id="tabD2P" onclick="switchTab('d2p')"><span class="arrow">↑</span> DWG → PDF</div>
     <div class="tab" id="tabP2D" onclick="switchTab('p2d')"><span class="arrow">↓</span> PDF → DWG</div>
     <div class="tab" id="tabX2D" onclick="switchTab('x2d')"><span class="arrow">▦</span> XLSX → DWG<span class="new">NEW</span></div>
   </div>
