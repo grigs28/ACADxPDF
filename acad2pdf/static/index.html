@@ -110,6 +110,8 @@ header{
 .tab:hover{color:var(--text);background:var(--surface2)}
 .tab.active-amber{color:var(--amber);border-bottom-color:var(--amber);background:var(--surface2)}
 .tab.active-cyan{color:var(--cyan);border-bottom-color:var(--cyan);background:var(--surface2)}
+.tab.active-green{color:var(--green);border-bottom-color:var(--green);background:var(--surface2)}
+.tab .new{font-size:8px;font-weight:700;letter-spacing:.6px;padding:1px 5px;border-radius:2px;background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);color:var(--green)}
 .tab .arrow{font-size:15px;margin-right:4px}
 
 /* Tab content */
@@ -172,6 +174,7 @@ header{
 .fitem .ftag{font-size:10px;font-family:var(--mono);margin-right:8px;opacity:.6}
 .ftag-dwg{color:var(--cyan)}
 .ftag-pdf{color:var(--amber)}
+.ftag-xlsx{color:var(--green)}
 
 /* Config */
 .cfg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -205,6 +208,8 @@ header{
 .bs:hover:not(:disabled){border-color:var(--text3);color:var(--text)}
 .bg{background:var(--green);color:var(--bg);border-color:var(--green)}
 .bg:hover:not(:disabled){box-shadow:0 0 16px rgba(0,230,118,.3)}
+.bgo{background:transparent;color:var(--green);border-color:rgba(0,230,118,.35)}
+.bgo:hover:not(:disabled){background:rgba(0,230,118,.08);border-color:var(--green)}
 .bd{background:transparent;color:var(--text3);border-color:var(--border)}
 .bd:hover:not(:disabled){color:var(--red);border-color:var(--red)}
 .ba{background:var(--amber);color:var(--bg);border-color:var(--amber)}
@@ -262,6 +267,36 @@ header{
 ::-webkit-scrollbar{width:5px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+/* XLSX→DWG */
+.card-hdr .ico.gx{background:rgba(0,230,118,.08);border-color:rgba(0,230,118,.18);color:var(--green)}
+.drop-gx:hover,.drop-gx.over{border-color:var(--green)}
+.drop-gx::before{background:radial-gradient(circle at center,rgba(0,230,118,.08),transparent 70%)}
+.drop-gx .up-ico{color:var(--green);filter:drop-shadow(0 0 8px rgba(0,230,118,.3))}
+.phint{font-family:var(--mono);font-size:11px;color:var(--text3);line-height:1.6;margin:0 0 12px}
+.pro-grid{display:flex;flex-wrap:wrap;gap:8px}
+.pro{position:relative;display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:4px;cursor:pointer;font-family:var(--mono);font-size:12px;color:var(--text2);transition:all .18s;user-select:none}
+.pro:hover{border-color:rgba(0,230,118,.3);color:var(--text)}
+.pro input{position:absolute;opacity:0;pointer-events:none}
+.pro .box{width:14px;height:14px;border:1px solid var(--text3);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all .18s;flex-shrink:0}
+.pro .num{color:var(--text3);font-size:10px}
+.pro .nm{white-space:nowrap}
+.pro.on{border-color:var(--green);background:rgba(0,230,118,.08);color:#fff}
+.pro.on .box{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pro.on .num{color:var(--green)}
+.pro input:focus-visible+.box{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:420px){.pro{flex:1 1 44%}}
+.tpl{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:11px}
+.tpl .k{color:var(--text3)}
+.tpl .v{color:var(--text2);word-break:break-all;text-align:right}
+.plist.gx .pitem .sp{border-top-color:var(--green)}
+.plist.gx .pitem.wait .sp{border-color:var(--border);border-top-color:var(--text3);animation:none}
+.plist.gx .sbadge{background:rgba(0,230,118,.1);color:var(--green);border-color:rgba(0,230,118,.2)}
+.stats4.gx .stat .v{color:var(--green)}
+@media(max-width:560px){
+  .tab{font-size:11px;letter-spacing:0;padding:11px 4px;gap:3px}
+  .tab .new{display:none}
+  .tab .arrow{display:none}
+}
 </style>
 </head>
 <body>
@@ -285,6 +320,7 @@ header{
   <div class="tabs">
     <div class="tab active-amber" id="tabD2P" onclick="switchTab('d2p')"><span class="arrow">↑</span> DWG → PDF</div>
     <div class="tab" id="tabP2D" onclick="switchTab('p2d')"><span class="arrow">↓</span> PDF → DWG</div>
+    <div class="tab" id="tabX2D" onclick="switchTab('x2d')"><span class="arrow">▦</span> XLSX → DWG<span class="new">NEW</span></div>
   </div>
 
   <!-- Tab body -->
@@ -385,6 +421,55 @@ header{
       </div>
     </div>
 
+    <!-- ===== Tab 3: XLSX→DWG ===== -->
+    <div class="tab-page" id="pageX2D">
+      <div class="grid">
+        <!-- Upload -->
+        <div class="card">
+          <div class="card-hdr"><div class="ico gx">▦</div><h2>上传文件</h2></div>
+          <div class="drop drop-gx" id="dz3">
+            <div class="drop-inner">
+              <div class="up-ico">▦</div>
+              <p>拖拽 XLSX 文件到此处，或点击选择</p>
+              <p class="hint">支持批量 .XLSX · 按专业拆分并行转换</p>
+            </div>
+            <input type="file" id="fi3" multiple accept=".xlsx" style="display:none">
+          </div>
+          <div class="brow">
+            <button class="btn bg" id="bGo3" disabled>▶ 开始转换</button>
+            <button class="btn bgo" id="bDl3" style="display:none">⬇ 下载 ZIP</button>
+            <button class="btn bd" id="bClr3">✕ 清空</button>
+          </div>
+          <div class="flist" id="fl3"></div>
+        </div>
+        <!-- Professions -->
+        <div class="card">
+          <div class="card-hdr"><div class="ico gx">☑</div><h2>专业选择</h2></div>
+          <p class="phint">勾选要转换的 Sheet，序号对应专业目录；不勾选时转换全部。</p>
+          <div class="pro-grid" id="proGrid">
+            <label class="pro on"><input type="checkbox" value="1" checked><span class="box">✓</span><span class="num">1</span><span class="nm">建筑</span></label>
+            <label class="pro on"><input type="checkbox" value="2" checked><span class="box">✓</span><span class="num">2</span><span class="nm">结构</span></label>
+            <label class="pro on"><input type="checkbox" value="3" checked><span class="box">✓</span><span class="num">3</span><span class="nm">给排水</span></label>
+            <label class="pro on"><input type="checkbox" value="4" checked><span class="box">✓</span><span class="num">4</span><span class="nm">暖通</span></label>
+            <label class="pro on"><input type="checkbox" value="5" checked><span class="box">✓</span><span class="num">5</span><span class="nm">电气</span></label>
+          </div>
+          <div class="tpl"><span class="k">图框模板</span><span class="v">Template/A1.dwt</span></div>
+          <div class="tpl"><span class="k">输出命名</span><span class="v">绿色建筑设计专篇（专业）.dwg</span></div>
+        </div>
+        <!-- Progress -->
+        <div class="card span">
+          <div class="card-hdr"><div class="ico gx">▸</div><h2>转换进度</h2><span id="p3Status" style="font-family:var(--mono);font-size:11px;color:var(--text3);margin-left:auto"></span></div>
+          <div class="plist gx" id="pl3"><div class="empty">等待上传 XLSX 文件</div></div>
+          <div class="stats4 gx" id="stats3" style="display:none">
+            <div class="stat"><div class="v" id="s3Time">—</div><div class="l">总耗时</div></div>
+            <div class="stat"><div class="v" id="s3Ok">—</div><div class="l">成功专业</div></div>
+            <div class="stat"><div class="v" id="s3Total">—</div><div class="l">专业数</div></div>
+            <div class="stat"><div class="v" id="s3Avg">—</div><div class="l">均/专业</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div><!-- /tab-body -->
 
   <!-- Logs (shared) -->
@@ -466,23 +551,24 @@ header{
 
 <script>
 function switchTab(id){
-  document.getElementById('pageD2P').classList.remove('active');
-  document.getElementById('pageP2D').classList.remove('active');
-  document.getElementById('tabD2P').className='tab';
-  document.getElementById('tabP2D').className='tab';
-  if(id==='d2p'){
-    document.getElementById('pageD2P').classList.add('active');
-    document.getElementById('tabD2P').className='tab active-cyan';
-  }else{
-    document.getElementById('pageP2D').classList.add('active');
-    document.getElementById('tabP2D').className='tab active-amber';
-  }
+  var pages={d2p:'pageD2P',p2d:'pageP2D',x2d:'pageX2D'};
+  var tabs={d2p:'tabD2P',p2d:'tabP2D',x2d:'tabX2D'};
+  var active={d2p:'tab active-cyan',p2d:'tab active-amber',x2d:'tab active-green'};
+  Object.keys(pages).forEach(function(k){
+    document.getElementById(pages[k]).classList.remove('active');
+    document.getElementById(tabs[k]).className='tab';
+  });
+  if(!pages[id])id='d2p';
+  document.getElementById(pages[id]).classList.add('active');
+  document.getElementById(tabs[id]).className=active[id];
 }
 </script>
 
 <script>
 (function(){
 var API=location.origin,files=[],pdfFiles=[],taskId=null,pdfTaskId=null,evtSrc=null;
+var xlsxFiles=[],xlsxTaskId=null,xlsxTaskMap={};
+var PRO_NAMES={1:'建筑',2:'结构',3:'给排水',4:'暖通',5:'电气'};
 var SSO='http://192.168.0.8:80';
 function $(i){return document.getElementById(i)}
 
@@ -704,11 +790,29 @@ function sse(){
   evtSrc.addEventListener('connected',function(){$('dot').classList.remove('off');$('conn').textContent='已连接'});
   evtSrc.onerror=function(){$('dot').classList.add('off');$('conn').textContent='已断开'};
   // DWG→PDF
-  evtSrc.addEventListener('task_start',function(e){var d=JSON.parse(e.data);$('wk').textContent=d.workers;switchTab('d2p');clearP()});
-  evtSrc.addEventListener('file_start',function(e){var d=JSON.parse(e.data);addP(d.file,'排队中...')});
+  evtSrc.addEventListener('task_start',function(e){
+    var d=JSON.parse(e.data);
+    if(d.type==='xlsx2dwg'){
+      switchTab('x2d');
+      $('p3Status').textContent=(d.total||0)+' 专业开始调度';
+      return;
+    }
+    $('wk').textContent=d.workers;switchTab('d2p');clearP();
+  });
+  evtSrc.addEventListener('file_start',function(e){
+    var d=JSON.parse(e.data);
+    if(d.type==='xlsx2dwg'){xlsxSet(d.file_id);return}
+    if(d.type&&d.type!=='dwg2pdf')return;
+    addP(d.file,'排队中...');
+  });
   evtSrc.addEventListener('progress',function(e){var d=JSON.parse(e.data);var m={dwg_to_dxf:'DWG→DXF',detect_borders:'检测图框',plot_pdf:'生成PDF'};updP(d.file,m[d.step]||d.step,d)});
   evtSrc.addEventListener('borders',function(e){var d=JSON.parse(e.data);updP(d.file,'检测到 '+d.count+' 个图框',d)});
-  evtSrc.addEventListener('file_done',function(e){var d=JSON.parse(e.data);if(d.success)setOk(d.file,d);else setErr(d.file,d.error)});
+  evtSrc.addEventListener('file_done',function(e){
+    var d=JSON.parse(e.data);
+    if(d.type==='xlsx2dwg'){if(d.success)xlsxOk(d.file_id,d);else xlsxErr(d.file_id,d.error);return}
+    if(d.type&&d.type!=='dwg2pdf')return;
+    if(d.success)setOk(d.file,d);else setErr(d.file,d.error)
+  });
   evtSrc.addEventListener('task_done',function(e){var d=JSON.parse(e.data);showSt(d);$('bGo').disabled=false;
     document.querySelectorAll('#pl .pitem:not(.ok):not(.err)').forEach(function(el){
       el.classList.add('ok');var sp=el.querySelector('.sp');if(sp){sp.style='border:none;background:var(--green);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-weight:700';sp.textContent='✓'}
@@ -723,6 +827,8 @@ function sse(){
   });
   evtSrc.addEventListener('pdf_task_done',function(e){var d=JSON.parse(e.data);showSt2(d)});
   evtSrc.addEventListener('pdf_task_add',function(e){var d=JSON.parse(e.data);$('p2Status').textContent='追加 '+d.added+' · 共 '+d.total});
+  // XLSX→DWG
+  evtSrc.addEventListener('xlsx_task_done',function(e){var d=JSON.parse(e.data);if(xlsxTaskId&&d.task_id&&d.task_id!==xlsxTaskId)return;showSt3(d)});
 }
 
 // ========== DWG Upload ==========
@@ -814,6 +920,80 @@ $('bAdd').onclick=function(){
 };
 $('bDl2').onclick=function(){if(!pdfTaskId)return;var a=document.createElement('a');a.href=API+'/download-pdf-zip/'+pdfTaskId;a.click()};
 
+// ========== XLSX Upload ==========
+var dz3=$('dz3'),fi3=$('fi3');
+dz3.onclick=function(){fi3.click()};
+dz3.ondragover=function(e){e.preventDefault();dz3.classList.add('over')};
+dz3.ondragleave=function(){dz3.classList.remove('over')};
+dz3.ondrop=function(e){e.preventDefault();dz3.classList.remove('over');addXF(e.dataTransfer.files)};
+fi3.onchange=function(){addXF(fi3.files);fi3.value=''};
+
+function addXF(fl){
+  for(var i=0;i<fl.length;i++){var f=fl[i];
+    if(f.name.toLowerCase().indexOf('.xlsx')!==-1&&!xlsxFiles.find(function(x){return x.name===f.name}))xlsxFiles.push(f)}
+  rFl3();$('bGo3').disabled=!xlsxFiles.length;
+}
+function rFl3(){
+  var el=$('fl3');el.textContent='';
+  xlsxFiles.forEach(function(f,i){
+    var d=document.createElement('div');d.className='fitem';
+    d.innerHTML='<span class="ftag ftag-xlsx">.XLSX</span><span class="nm">'+esc(f.name)+'</span><span class="sz">'+(f.size/1024).toFixed(0)+'KB</span><span class="rm" data-i="'+i+'">✕</span>';
+    d.querySelector('.rm').onclick=function(){xlsxFiles.splice(parseInt(this.getAttribute('data-i')),1);rFl3();$('bGo3').disabled=!xlsxFiles.length};
+    el.appendChild(d);
+  });
+}
+document.querySelectorAll('#proGrid input').forEach(function(cb){
+  cb.addEventListener('change',function(){this.closest('.pro').classList.toggle('on',this.checked)});
+});
+function xlsxSheets(){
+  return [].slice.call(document.querySelectorAll('#proGrid input:checked')).map(function(i){return +i.value});
+}
+
+// ========== XLSX→DWG Convert ==========
+$('bGo3').onclick=function(){
+  if(!xlsxFiles.length)return;
+  var sel=xlsxSheets();
+  var form=new FormData();xlsxFiles.forEach(function(f){form.append('files',f)});
+  if(sel.length)form.append('sheets',sel.join(','));
+  $('bGo3').disabled=true;$('bDl3').style.display='none';$('stats3').style.display='none';
+  $('pl3').textContent='';xlsxTaskMap={};
+  $('p3Status').textContent='上传中…';
+  fetch(API+'/convert-xlsx',{method:'POST',body:form,credentials:'same-origin'})
+    .then(function(r){return r.json()}).then(function(d){
+      if(d.error){toast('上传失败: '+d.error);$('bGo3').disabled=false;$('p3Status').textContent='';return}
+      xlsxTaskId=d.task_id;
+      $('p3Status').textContent=d.task_id.toUpperCase()+' · '+d.total+' 专业';
+      initXlsxRows(d.task_id,sel);
+    }).catch(function(e){toast('请求失败: '+e.message);$('bGo3').disabled=false});
+};
+$('bDl3').onclick=function(){if(!xlsxTaskId)return;var a=document.createElement('a');a.href=API+'/download/'+xlsxTaskId;a.click()};
+$('bClr3').onclick=function(){
+  xlsxFiles=[];rFl3();xlsxTaskId=null;xlsxTaskMap={};
+  $('pl3').innerHTML='<div class="empty">等待上传 XLSX 文件</div>';
+  $('stats3').style.display='none';$('bDl3').style.display='none';$('bGo3').disabled=true;$('p3Status').textContent='';
+};
+
+function initXlsxRows(tid,sel){
+  fetch(API+'/task/'+tid,{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(t){
+    var box=$('pl3');
+    var list=t.files||[];
+    if(!list.length){box.innerHTML='<div class="empty">等待调度…</div>';}
+    list.forEach(function(f,i){
+      if($('x-'+f.id))return; // 若 file_done 已先到，保留已更新状态
+      var prof=sel.length?(PRO_NAMES[sel[i%sel.length]]||('专业'+sel[i%sel.length])):('专业'+(i+1));
+      xlsxTaskMap[f.id]={prof:prof};
+      var e=document.createElement('div');e.className='pitem wait';e.id='x-'+f.id;
+      e.innerHTML='<div class="sp"></div><div style="flex:1;min-width:0"><div class="pname">'+esc(prof)+' · '+esc(f.name)+'</div><div class="det"><span class="sbadge">排队中</span>等待 Worker</div></div><div class="elapsed">—</div>';
+      box.appendChild(e);
+    });
+    $('stats3').style.display='grid';
+    $('s3Total').textContent=t.total||0;
+    $('s3Ok').textContent='0';
+    $('s3Time').textContent='0.0s';
+    $('s3Avg').textContent='—';
+  }).catch(function(){});
+}
+
 // ========== DWG Progress ==========
 function sid(s){return s.replace(/[^a-zA-Z0-9]/g,'_')}
 function clearP(){$('pl').textContent=''}
@@ -877,6 +1057,54 @@ function showSt2(d){
       wg.appendChild(c);
     }
   }
+}
+
+// ========== XLSX Progress ==========
+function xlsxSet(fid){
+  var e=$('x-'+fid);if(!e)return;
+  if(e.classList.contains('ok')||e.classList.contains('err'))return;
+  e.className='pitem';
+  var det=e.querySelector('.det');if(det)det.innerHTML='<span class="sbadge">转换中</span>解析单元格与边框…';
+  var el=e.querySelector('.elapsed');if(el)el.textContent='运行中';
+}
+function xlsxOk(fid,d){
+  var e=$('x-'+fid);
+  if(!e){
+    e=document.createElement('div');e.className='pitem';e.id='x-'+fid;
+    e.innerHTML='<div class="sp"></div><div style="flex:1;min-width:0"><div class="pname">'+esc((xlsxTaskMap[fid]&&xlsxTaskMap[fid].prof)||d.file||fid)+'</div><div class="det"></div></div><div class="elapsed"></div>';
+    $('pl3').appendChild(e);
+  }
+  e.className='pitem ok';
+  var sh=d.metadata&&d.metadata.sheets&&d.metadata.sheets[0];
+  var pn=e.querySelector('.pname');
+  if(sh&&pn){var parts=pn.textContent.split(' · ');pn.textContent=sh+' · '+(parts.length>1?parts.slice(1).join(' · '):'');}
+  var det=e.querySelector('.det');if(det)det.innerHTML='<span class="sbadge">已输出</span>'+(sh||'DWG');
+  var el=e.querySelector('.elapsed');if(el)el.textContent=(d.elapsed!=null?d.elapsed+'s':'—');
+  var ok=document.querySelectorAll('#pl3 .pitem.ok').length;
+  $('s3Ok').textContent=ok;
+  $('p3Status').textContent='完成 '+ok+'/'+($('s3Total').textContent||'?');
+}
+function xlsxErr(fid,err){
+  var e=$('x-'+fid);
+  if(!e){
+    e=document.createElement('div');e.className='pitem err';e.id='x-'+fid;
+    e.innerHTML='<div class="sp" style="border:none;background:var(--red);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center">!</div><div style="flex:1;min-width:0"><div class="pname">'+esc((xlsxTaskMap[fid]&&xlsxTaskMap[fid].prof)||fid)+'</div><div class="det"></div></div><div class="elapsed"></div>';
+    $('pl3').appendChild(e);
+  }
+  e.className='pitem err';
+  var det=e.querySelector('.det');if(det)det.textContent=err||'转换失败';
+  var el=e.querySelector('.elapsed');if(el){el.textContent='失败';el.style.color='var(--red)'}
+}
+function showSt3(d){
+  $('stats3').style.display='grid';
+  $('s3Time').textContent=(d.total_time!=null?d.total_time+'s':'—');
+  $('s3Ok').textContent=d.ok_count;
+  $('s3Total').textContent=d.total;
+  $('s3Avg').textContent=(d.ok_count>0&&d.total_time!=null)?(d.total_time/d.ok_count).toFixed(1)+'s':'—';
+  $('p3Status').textContent='全部完成';
+  $('bGo3').disabled=false;
+  if(d.ok_count>0)$('bDl3').style.display='flex';
+  toast('XLSX→DWG 完成: '+d.ok_count+'/'+d.total);
 }
 
 // ========== Config ==========

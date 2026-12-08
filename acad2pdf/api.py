@@ -267,7 +267,8 @@ def convert():
     store.start_task(task)
 
     _sse_broadcast("task_start", {"task_id": task.id, "total": task.total,
-                                    "workers": runtime_config["max_workers"]})
+                                    "workers": runtime_config["max_workers"],
+                                    "type": "dwg2pdf"})
     log.info("Task %s: %d DWG files queued", task.id, task.total)
 
     return jsonify({"task_id": task.id, "status": "running", "total": task.total})
@@ -347,7 +348,8 @@ def convert_xlsx():
     store.start_task(task)
 
     _sse_broadcast("task_start", {"task_id": task.id, "total": task.total,
-                                    "workers": runtime_config["max_workers"]})
+                                    "workers": runtime_config["max_workers"],
+                                    "type": "xlsx2dwg"})
     log.info("Task %s: %d FileItems queued (xlsx2dwg, per-profession parallel)",
              task.id, task.total)
 

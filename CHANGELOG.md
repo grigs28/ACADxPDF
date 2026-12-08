@@ -7,6 +7,13 @@
 
 ## [Unreleased]
 
+### Added
+- Web UI 新增第三个 Tab「XLSX → DWG」：拖拽上传 `.xlsx`、专业多选（建筑/结构/给排水/暖通/电气）、按专业实时进度与独立下载。
+- SSE 事件 `task_start` / `file_start` / `file_done` 新增 `type` 字段（`dwg2pdf` / `pdf2dwg` / `xlsx2dwg`），前端据此隔离不同类型的转换任务。
+
+### Changed
+- XLSX→DWG 进度以 `file_id` 为键，避免多专业同名文件互相覆盖。
+
 ## [0.6.0] - 2026-09-10
 
 ### Added

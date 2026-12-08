@@ -102,6 +102,7 @@ def pull():
             "file_id": f["file_id"],
             "file": f.get("display_name", f.get("file_name", "")),
             "worker": worker_id,
+            "type": task.type if task else "",
         })
     log.info("Worker %s pulled %d files", worker_id, len(files))
     from .api import runtime_config
@@ -165,6 +166,7 @@ def report_result():
         "done_count": task.done_count,
         "total": task.total,
         "metadata": metadata,
+        "type": task.type,
     })
 
     if task.all_done():

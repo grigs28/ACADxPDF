@@ -568,14 +568,16 @@ Worker 通过以下端点与主 API 通信：
 
 ### task_start
 ```json
-{"task_id": "xxx", "total": 3, "workers": 4}
+{"task_id": "xxx", "total": 3, "workers": 4, "type": "dwg2pdf"}
 ```
+
+`type` 取值：`dwg2pdf`（DWG→PDF）、`xlsx2dwg`（XLSX→DWG）。前端据此区分任务，避免不同转换的事件互相干扰。
 
 ### file_start
 ```json
 {
   "task_id": "xxx", "file_id": "f1_aba7",
-  "file": "图纸1.dwg", "worker": "local"
+  "file": "图纸1.dwg", "worker": "local", "type": "dwg2pdf"
 }
 ```
 
@@ -585,7 +587,8 @@ Worker 通过以下端点与主 API 通信：
   "task_id": "xxx", "file_id": "f1_aba7", "file": "图纸1.dwg",
   "success": true, "elapsed": 45.2,
   "done_count": 1, "total": 3,
-  "metadata": {"pdf_count": 2}
+  "metadata": {"pdf_count": 2},
+  "type": "dwg2pdf"
 }
 ```
 
