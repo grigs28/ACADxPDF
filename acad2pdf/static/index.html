@@ -809,7 +809,11 @@ function sse(){
   evtSrc.addEventListener('borders',function(e){var d=JSON.parse(e.data);updP(d.file,'检测到 '+d.count+' 个图框',d)});
   evtSrc.addEventListener('file_done',function(e){
     var d=JSON.parse(e.data);
-    if(d.type==='xlsx2dwg'){if(d.success)xlsxOk(d.file_id,d);else xlsxErr(d.file_id,d.error);return}
+    if(d.type==='xlsx2dwg'){
+      if(xlsxTaskId && d.task_id && d.task_id!==xlsxTaskId)return;
+      if(d.success)xlsxOk(d.file_id,d);else xlsxErr(d.file_id,d.error);
+      return
+    }
     if(d.type&&d.type!=='dwg2pdf')return;
     if(d.success)setOk(d.file,d);else setErr(d.file,d.error)
   });
@@ -1078,7 +1082,7 @@ function xlsxOk(fid,d){
   var sh=d.metadata&&d.metadata.sheets&&d.metadata.sheets[0];
   var pn=e.querySelector('.pname');
   if(sh&&pn){var parts=pn.textContent.split(' · ');pn.textContent=sh+' · '+(parts.length>1?parts.slice(1).join(' · '):'');}
-  var det=e.querySelector('.det');if(det)det.innerHTML='<span class="sbadge">已输出</span>'+(sh||'DWG');
+  var det=e.querySelector('.det');if(det)det.innerHTML='<span class="sbadge">已输出</span>'+esc(sh||'DWG');
   var el=e.querySelector('.elapsed');if(el)el.textContent=(d.elapsed!=null?d.elapsed+'s':'—');
   var ok=document.querySelectorAll('#pl3 .pitem.ok').length;
   $('s3Ok').textContent=ok;
