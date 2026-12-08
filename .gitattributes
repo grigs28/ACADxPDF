@@ -5,6 +5,7 @@
 *.dll binary
 *.pdb binary
 *.exe binary
+*.xlsx binary
 *.dwt binary
 *.dwg binary
 *.dxf binary
