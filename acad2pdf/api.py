@@ -403,6 +403,9 @@ def list_plot_styles():
 @app.route("/plot-styles/upload", methods=["POST"])
 def upload_plot_style():
     """上传 CTB 文件到 plot_styles/ 目录（不允许覆盖已有文件）。"""
+    err = _check_api_key()
+    if err:
+        return err
     from acad2pdf.converter import PLOT_STYLES_DIR
     os.makedirs(PLOT_STYLES_DIR, exist_ok=True)
     f = request.files.get("file")
@@ -424,6 +427,9 @@ def upload_plot_style():
 @app.route("/plot-styles/<name>", methods=["DELETE"])
 def delete_plot_style(name):
     """删除指定 CTB 文件（至少保留一个）。"""
+    err = _check_api_key()
+    if err:
+        return err
     from acad2pdf.converter import PLOT_STYLES_DIR
     safe = secure_filename(name)
     path = os.path.join(PLOT_STYLES_DIR, safe)

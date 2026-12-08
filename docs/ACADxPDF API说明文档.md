@@ -106,8 +106,8 @@ curl http://192.168.0.5:5557/task/a1b2c3d4e5f6?apikey=axp-xxxxxxxx
 | | `/index2.html` | GET | 页面无 |
 | XLSX→DWG | `/convert-xlsx` | POST | Key/SSO |
 | 打印样式 | `/plot-styles` | GET | 无 |
-| | `/plot-styles/upload` | POST | 无 |
-| | `/plot-styles/<name>` | DELETE | 无 |
+| | `/plot-styles/upload` | POST | Key/SSO |
+| | `/plot-styles/<name>` | DELETE | Key/SSO |
 | 实时进度 | `/stream` | GET | 无 |
 | 配置 | `/config` | GET/POST | 无 / SSO |
 | | `/admin/config` | GET/POST | 管理员 |
@@ -346,7 +346,7 @@ GET /plot-styles
 ```
 POST /plot-styles/upload
 Content-Type: multipart/form-data
-认证：无
+认证：API Key 或 SSO 登录
 ```
 
 | 参数 | 类型 | 必填 | 说明 |
@@ -359,7 +359,7 @@ Content-Type: multipart/form-data
 
 ```
 DELETE /plot-styles/<name>
-认证：无
+认证：API Key 或 SSO 登录
 ```
 
 **响应**：`{"status": "ok"}`
