@@ -110,9 +110,10 @@ class WorkerInfo:
 
     HEARTBEAT_TIMEOUT = 90
 
-    def __init__(self, worker_id: str, capacity: int):
+    def __init__(self, worker_id: str, capacity: int, ip: str = ""):
         self.worker_id = worker_id
         self.capacity = capacity
+        self.ip = ip
         self.active_slots = 0
         self.done_count = 0
         self.total_time = 0.0
@@ -139,6 +140,7 @@ class WorkerInfo:
     def to_dict(self):
         return {
             "worker_id": self.worker_id,
+            "ip": self.ip,
             "status": "online" if self.online else "offline",
             "capacity": self.capacity,
             "active_slots": self.active_slots,
@@ -248,11 +250,11 @@ class TaskStore:
                 task.ok_count = sum(1 for ff in task.files if ff.status == FileItem.STATUS_DONE)
         return True
 
-    def register_worker(self, worker_id: str, capacity: int) -> WorkerInfo:
+    def register_worker(self, worker_id: str, capacity: int, ip: str = "") -> WorkerInfo:
         with self._lock:
-            w = WorkerInfo(worker_id, capacity)
+            w = WorkerInfo(worker_id, capacity, ip)
             self._workers[worker_id] = w
-        log.info("Worker registered: %s (capacity=%d)", worker_id, capacity)
+        log.info("Worker registered: %s (capacity=%d, ip=%s)", worker_id, capacity, ip or "-")
         return w
 
     def unregister_worker(self, worker_id: str):
@@ -265,10 +267,13 @@ class TaskStore:
                         f.assigned_to = None
         log.info("Worker unregistered: %s", worker_id)
 
-    def heartbeat(self, worker_id: str, active_slots: int = None, done_count: int = None):
+    def heartbeat(self, worker_id: str, active_slots: int = None, done_count: int = None,
+                  ip: str = None):
         with self._lock:
             w = self._workers.get(worker_id)
             if w:
+                if ip:
+                    w.ip = ip
                 w.touch(active_slots, done_count)
 
     def recover_stale(self):

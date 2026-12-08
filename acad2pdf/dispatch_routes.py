@@ -50,7 +50,7 @@ def register():
     capacity = data.get("capacity", 4)
     if not worker_id:
         return jsonify({"error": "worker_id required"}), 400
-    w = store.register_worker(worker_id, capacity)
+    w = store.register_worker(worker_id, capacity, request.remote_addr or "")
     return jsonify({"status": "ok", "worker_id": w.worker_id})
 
 
@@ -63,7 +63,8 @@ def heartbeat():
     worker_id = data.get("worker_id")
     if not worker_id:
         return jsonify({"error": "worker_id required"}), 400
-    store.heartbeat(worker_id, data.get("active_slots"), data.get("done_count"))
+    store.heartbeat(worker_id, data.get("active_slots"), data.get("done_count"),
+                    ip=request.remote_addr or "")
     return jsonify({"status": "ok"})
 
 

@@ -56,7 +56,7 @@ def start_local_worker():
     from acad2pdf.task_store import store
 
     capacity = runtime_config.get("max_workers", MAX_WORKERS)
-    store.register_worker("local", capacity)
+    store.register_worker("local", capacity, ip="127.0.0.1")
 
     worker = Worker(
         worker_id="local",

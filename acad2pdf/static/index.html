@@ -314,6 +314,7 @@ header{
       <span class="tag" id="ver" title="点击查看更新日志" style="cursor:pointer" onclick="showChangelog()">v—</span>
       <span><span class="pulse" id="dot"></span><span id="conn">已连接</span></span>
       <span class="tag">线程: <strong id="wk">4</strong></span>
+      <span class="tag" id="nodes" title="在线节点 IP 末段">节点: <strong>—</strong></span>
     </div>
     <div class="hdr-user" id="userArea"></div>
   </header>
@@ -661,6 +662,21 @@ window.copyWorkerCfg=function(){
     var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);alert('已复制');
   });
 };
+function shortIp(ip){
+  if(!ip)return '';
+  if(ip==='127.0.0.1'||ip==='::1'||ip==='localhost')return '本机';
+  var m=String(ip).match(/(\d{1,3})$/);
+  return m?m[1]:ip;
+}
+function loadHeaderNodes(){
+  fetch(API+'/admin/workers',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
+    var arr=(d.workers||[]).filter(function(w){return w.status==='online'}).map(function(w){
+      return w.ip?shortIp(w.ip):(w.worker_id==='local'?'本机':w.worker_id);
+    });
+    var el=$('nodes');
+    if(el)el.innerHTML='节点: <strong>'+(arr.length?esc(arr.join(' · ')):'—')+'</strong>';
+  }).catch(function(){});
+}
 function loadWorkerStatus(){
   fetch(API+'/admin/workers',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(d){
     var el=$('mWorkerStatus');el.innerHTML='';
@@ -1184,6 +1200,7 @@ function toast(m){
 
 try{var _savedTab=localStorage.getItem('acadxpdf_tab');if(_savedTab)switchTab(_savedTab);}catch(e){}
 sse();loadCfg();loadLogs();setInterval(loadLogs,8000);
+loadHeaderNodes();setInterval(loadHeaderNodes,30000);
 fetch(API+'/health').then(function(r){return r.json()}).then(function(d){if(d.version)$('ver').textContent='v'+d.version;}).catch(function(){});
 })();
 </script>
