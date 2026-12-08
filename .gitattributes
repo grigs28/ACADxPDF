@@ -1,0 +1,44 @@
+# 行尾策略：仓库内统一以 LF 存储，检出时转换为 CRLF（Windows 部署目标）
+* text=auto eol=crlf
+
+# 二进制文件：禁止任何文本/行尾转换
+*.dll binary
+*.pdb binary
+*.exe binary
+*.dwt binary
+*.dwg binary
+*.dxf binary
+*.pdf binary
+*.zip binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ctb binary
+*.pc3 binary
+*.bin binary
+
+# 明确按文本处理（避免二进制探测误判）
+*.py text
+*.lsp text
+*.arg text
+*.cs text
+*.csproj text
+*.js text
+*.html text
+*.css text
+*.json text
+*.md text
+*.xml text
+*.pmp text
+*.reg text
+*.props text
+*.targets text
+*.cache text
+*.txt text
+*.env text
+LICENSE text
+
+# Windows 批处理必须 CRLF
+*.bat text eol=crlf
