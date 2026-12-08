@@ -907,6 +907,8 @@ $('bGo').onclick=function(){
   $('bGo').disabled=true;$('bDl').style.display='none';$('stats').style.display='none';
   var form=new FormData();files.forEach(function(f){form.append('files',f)});
   form.append('merge',$('cMerge').checked);form.append('workers',$('cWk').value);
+  form.append('plot_style',$('cPs').value);
+  form.append('border_keywords',$('cKw').value);
   fetch(API+'/convert',{method:'POST',body:form}).then(function(r){return r.json()}).then(function(d){
     if(d.error){setErr('上传失败',d.error);$('bGo').disabled=false;return}
     taskId=d.task_id;$('pStatus').textContent=taskId.toUpperCase()+' · '+d.workers+'线程';
