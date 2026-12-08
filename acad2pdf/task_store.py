@@ -15,6 +15,16 @@ from pathlib import Path
 log = logging.getLogger("acad2pdf")
 
 
+def _ip_hint(ip: str) -> str:
+    """对外只暴露 IP 末段或本机标识，避免泄露完整内网拓扑。"""
+    if not ip:
+        return ""
+    if ip in ("127.0.0.1", "::1", "localhost"):
+        return "本机"
+    m = re.search(r"(\d{1,3})$", ip)
+    return m.group(1) if m else ip
+
+
 def safe_filename(name: str, idx: int = 0) -> str:
     """生成安全磁盘文件名：保留扩展名，文件体用序号+hash，ASCII 安全。"""
     name = os.path.basename(name).strip()
@@ -140,7 +150,7 @@ class WorkerInfo:
     def to_dict(self):
         return {
             "worker_id": self.worker_id,
-            "ip": self.ip,
+            "ip_hint": _ip_hint(self.ip),
             "status": "online" if self.online else "offline",
             "capacity": self.capacity,
             "active_slots": self.active_slots,
